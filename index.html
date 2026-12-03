@@ -665,6 +665,8 @@ function init(){
  setInterval(()=>{renderEvents();updateWait();const id=document.getElementById("trackId").value.trim().toUpperCase(),o=state.orders.find(x=>x.id===id);if(o)renderTracking(o)},30000);
 }
 init();
-</script>
+</script> 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="supabase-layer.js"></script>
 </body>
 </html>
