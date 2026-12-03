@@ -229,6 +229,15 @@
   };
 
   // ---------- admin: access ----------
+  window.adminPasswordLogin = async function () {
+    const pwEl = $("adminStaffPassword");
+    const pw = pwEl ? pwEl.value : "";
+    clearMessage("adminLoginMsg");
+    if (!pw) return showMessage("adminLoginMsg", "Enter the admin password.");
+    const { error } = await sb.auth.signInWithPassword({ email: "admin@emberbean.com", password: pw });
+    if (error) return showMessage("adminLoginMsg", "Incorrect admin password.");
+    await refreshAuth();
+  };
   async function applyAdminState() {
     const box = $("adminLogin"), panel = $("adminPanel");
     if (me && isAdmin) {
@@ -236,9 +245,16 @@
       await loadOrders(); renderAdminAll(); return;
     }
     panel.classList.add("hidden"); box.classList.remove("hidden");
-    box.innerHTML = me
-      ? `<h2>Staff dashboard</h2><p class="subtle">This number isn't set up as staff. Ask the owner to add it.</p><button class="ghost" onclick="showCustomer()">Back to menu</button>`
-      : `<h2>Staff dashboard</h2><p class="subtle">Log in with your staff mobile number.</p><button class="primary" style="width:100%" onclick="openLogin()">Log in</button>`;
+    const notice = me
+      ? `<p class="subtle">This account isn't set up as staff. Enter the admin password or ask the owner to add your number.</p>`
+      : `<p class="subtle">Enter the admin password or log in with your staff mobile number.</p>`;
+    box.innerHTML = `<h2>Staff dashboard</h2>${notice}
+      <div class="field"><label for="adminStaffPassword">Admin password</label><input id="adminStaffPassword" type="password" placeholder="Enter admin password"></div>
+      <div id="adminLoginMsg"></div>
+      <button class="primary" style="width:100%;margin-top:10px" onclick="adminPasswordLogin()">Sign in with password</button>
+      <button class="ghost" style="width:100%;margin-top:8px" onclick="openLogin()">Log in with mobile OTP</button>`;
+    const pwInput = $("adminStaffPassword");
+    if (pwInput) pwInput.addEventListener("keydown", (e) => { if (e.key === "Enter") adminPasswordLogin(); });
   }
   const _showAdmin = window.showAdmin;
   window.showAdmin = function () { _showAdmin(); applyAdminState(); };
