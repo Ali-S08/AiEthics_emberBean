@@ -121,7 +121,7 @@
   function updateAuthBtn() {
     const b = $("authBtn");
     b.textContent = me ? "Log out" : "Login";
-    b.title = me && me.phone ? "Signed in as +" + me.phone : "";
+    b.title = me && me.phone ? "Signed in as +" + me.phone : (me && me.email ? "Signed in as " + me.email : "");
   }
   function startResendCooldown() {
     let s = 30; const b = $("resendBtn"); b.disabled = true; clearInterval(resendTimer);
@@ -230,31 +230,36 @@
 
   // ---------- admin: access ----------
   window.adminPasswordLogin = async function () {
-    const pwEl = $("adminStaffPassword");
+    const emailEl = $("adminStaffEmail"), pwEl = $("adminStaffPassword");
+    const email = (emailEl ? emailEl.value.trim() : "") || "admin@emberbean.com";
     const pw = pwEl ? pwEl.value : "";
     clearMessage("adminLoginMsg");
-    if (!pw) return showMessage("adminLoginMsg", "Enter the admin password.");
-    const { error } = await sb.auth.signInWithPassword({ email: "admin@emberbean.com", password: pw });
-    if (error) return showMessage("adminLoginMsg", "Incorrect admin password.");
+    if (!pw) return showMessage("adminLoginMsg", "Enter your staff password.");
+    const { error } = await sb.auth.signInWithPassword({ email, password: pw });
+    if (error) return showMessage("adminLoginMsg", "Incorrect staff email or password.");
     await refreshAuth();
   };
   async function applyAdminState() {
     const box = $("adminLogin"), panel = $("adminPanel");
     if (me && isAdmin) {
       box.classList.add("hidden"); panel.classList.remove("hidden");
+      const sub = panel.querySelector(".subtle");
+      if (sub) sub.textContent = `Signed in as ${me.email || ("+" + me.phone)} • Orders, menu, events, reviews and cafe settings.`;
       await loadOrders(); renderAdminAll(); return;
     }
     panel.classList.add("hidden"); box.classList.remove("hidden");
     const notice = me
-      ? `<p class="subtle">This account isn't set up as staff. Enter the admin password or ask the owner to add your number.</p>`
-      : `<p class="subtle">Enter the admin password or log in with your staff mobile number.</p>`;
+      ? `<p class="subtle">This account isn't set up as staff. Sign in with a staff email &amp; password, or ask the owner to add your number.</p>`
+      : `<p class="subtle">Sign in with your staff email &amp; password, or use mobile OTP.</p>`;
     box.innerHTML = `<h2>Staff dashboard</h2>${notice}
-      <div class="field"><label for="adminStaffPassword">Admin password</label><input id="adminStaffPassword" type="password" placeholder="Enter admin password"></div>
+      <div class="field"><label for="adminStaffEmail">Staff email</label><input id="adminStaffEmail" type="email" autocomplete="username" placeholder="staff1@emberbean.com"></div>
+      <div class="field"><label for="adminStaffPassword">Password</label><input id="adminStaffPassword" type="password" autocomplete="current-password" placeholder="Enter your password"></div>
       <div id="adminLoginMsg"></div>
       <button class="primary" style="width:100%;margin-top:10px" onclick="adminPasswordLogin()">Sign in with password</button>
       <button class="ghost" style="width:100%;margin-top:8px" onclick="openLogin()">Log in with mobile OTP</button>`;
-    const pwInput = $("adminStaffPassword");
-    if (pwInput) pwInput.addEventListener("keydown", (e) => { if (e.key === "Enter") adminPasswordLogin(); });
+    const onEnter = (e) => { if (e.key === "Enter") adminPasswordLogin(); };
+    if ($("adminStaffEmail")) $("adminStaffEmail").addEventListener("keydown", onEnter);
+    if ($("adminStaffPassword")) $("adminStaffPassword").addEventListener("keydown", onEnter);
   }
   const _showAdmin = window.showAdmin;
   window.showAdmin = function () { _showAdmin(); applyAdminState(); };
