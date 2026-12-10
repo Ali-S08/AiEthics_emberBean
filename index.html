@@ -82,6 +82,94 @@ textarea{min-height:78px;resize:vertical}
 dialog{border:0;border-radius:18px;max-width:560px;width:calc(100% - 24px);padding:0;box-shadow:0 25px 70px rgba(0,0,0,.3)}dialog::backdrop{background:rgba(30,18,13,.5)}.dialog-inner{padding:18px}
 @media(min-width:650px){.search-row{grid-template-columns:2fr 1fr 1fr}.menu-grid{grid-template-columns:repeat(2,1fr)}.recommend-grid,.events-grid,.review-grid{grid-template-columns:repeat(2,1fr)}.metrics{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:900px){.hero{padding-top:55px}.menu-grid{grid-template-columns:repeat(4,1fr)}.recommend-grid{grid-template-columns:repeat(4,1fr)}.events-grid{grid-template-columns:repeat(3,1fr)}.kanban{grid-template-columns:repeat(4,1fr)}.admin-grid.two{grid-template-columns:1fr 1fr}}
+
+/* Ember & Bean — after-hours espresso redesign */
+:root{
+  color-scheme:dark;
+  --cream:#0d100f;--paper:#171b19;--brown:#f1eee5;--brown2:#c5c7bd;
+  --accent:#76d9bd;--accent2:#b5f0dc;--green:#a6d1ab;--red:#d77769;
+  --muted:#9da59e;--line:#303a35;--shadow:0 22px 62px rgba(0,0,0,.38);--radius:22px;
+}
+body{background:#0d100f;color:#f1eee5;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:rgba(13,16,15,.86);border-bottom:1px solid rgba(255,255,255,.06)}
+.topbar{max-width:1320px;padding:14px 22px}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:1.34rem;letter-spacing:.01em;color:#f4eee1}
+.brand span{color:#d7a66b}
+.nav button,.ghost,.chip,.mood-btn{background:#1c1d18;color:#eae4d8;border-color:#35362f;border-radius:999px;transition:background .2s,border-color .2s,transform .2s}
+.nav button{padding-inline:17px}
+.nav button:hover,.ghost:hover,.chip:hover,.mood-btn:hover{background:#282920;border-color:#9f7950;transform:translateY(-1px)}
+.primary{background:#76d9bd;color:#10231d;border-radius:999px;min-height:48px;padding:12px 21px;font-weight:850;box-shadow:0 8px 22px rgba(69,208,170,.16)}
+.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+main{max-width:1320px;padding:20px 22px 90px}
+.wait-banner{background:#181c19;border:1px solid #303a35;border-radius:18px;padding:12px 18px;box-shadow:none}
+.wait-banner strong{font-family:Georgia,serif;color:#9ae8d0;font-size:1.28rem}
+.hero{position:relative;grid-template-columns:1.04fr .96fr;align-items:stretch;gap:0;padding:0;margin:28px 0 50px;background:#171b19;border:1px solid #303a35;border-radius:30px;overflow:hidden;min-height:500px;box-shadow:var(--shadow)}
+.hero-copy{position:relative;z-index:2;padding:clamp(32px,6vw,76px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.hero-eyebrow{display:flex;align-items:center;gap:9px;color:#9ce4cf;text-transform:uppercase;letter-spacing:.17em;font-size:.72rem;font-weight:800;margin-bottom:22px}
+.hero-eyebrow:before{content:"";width:24px;height:1px;background:#76d9bd}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(3rem,6.5vw,6.1rem);font-weight:500;line-height:.98;letter-spacing:-.055em;margin:0;max-width:650px;color:#f3eee2}
+.hero h1 em{font-weight:400;color:#91ddc5}
+.hero p{font-size:1rem;line-height:1.8;max-width:480px;color:#c2bbad;margin:22px 0 28px}
+.hero-actions{display:flex;gap:11px;align-items:center;flex-wrap:wrap}
+.hero-link{color:#e4d9c8;text-decoration:none;font-size:.9rem;font-weight:700;padding:12px 13px}
+.hero-link:hover{color:#a3ecd7}
+.hero-photo{position:relative;display:flex;align-items:center;justify-content:center;min-height:400px;padding:30px;background:#222820 url("https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=1400&q=85") center/cover no-repeat;isolation:isolate}
+.hero-photo:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#171b19 0%,rgba(16,22,19,.2) 32%,rgba(7,12,10,.24) 100%),linear-gradient(0deg,rgba(5,10,8,.46),transparent 48%)}
+.hero-photo:after{content:"EMBER & BEAN  ·  EST. 2018";position:absolute;right:25px;bottom:22px;color:rgba(255,255,255,.76);font-size:.65rem;letter-spacing:.2em;font-weight:800;z-index:-1}
+.hero-showcase{position:relative;width:min(100%,375px);padding:18px;border:1px solid rgba(220,255,245,.25);border-radius:24px;background:linear-gradient(145deg,rgba(29,40,35,.82),rgba(14,22,19,.68));backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);box-shadow:0 24px 70px rgba(0,0,0,.44),inset 0 1px rgba(255,255,255,.09);color:#f6f4eb;animation:showcase-rise .7s cubic-bezier(.2,.75,.2,1) both}
+.showcase-head{display:flex;justify-content:space-between;align-items:center;color:#bdc7bf;font-size:.64rem;letter-spacing:.14em;font-weight:800;text-transform:uppercase}
+.showcase-live{display:flex;align-items:center;gap:7px;color:#9ee8d1;letter-spacing:.05em}
+.showcase-live:before{content:"";width:6px;height:6px;border-radius:50%;background:#76d9bd;box-shadow:0 0 12px #76d9bd}
+.showcase-drink{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:13px;padding:22px 0 18px}
+.showcase-cup{width:64px;height:64px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.16);border-radius:19px;background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.04));font-size:2rem;filter:drop-shadow(0 9px 12px rgba(0,0,0,.25))}
+.showcase-copy small{display:block;color:#aab8af;font-size:.67rem;letter-spacing:.11em;text-transform:uppercase;margin-bottom:4px}
+.showcase-copy strong{display:block;font-family:Georgia,serif;font-size:1.18rem;font-weight:500;line-height:1.15}
+.showcase-copy span{display:block;color:#b5c0b8;font-size:.76rem;margin-top:5px}
+.showcase-price{font-size:.88rem;font-weight:800;color:#a0ecd6;white-space:nowrap}
+.showcase-rule{height:1px;background:rgba(255,255,255,.12)}
+.showcase-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:14px}
+.drink-options{display:flex;gap:7px}
+.drink-option{width:39px;height:39px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.16);border-radius:13px;background:rgba(255,255,255,.06);color:#fff;font-size:1.12rem;transition:.2s}
+.drink-option:hover,.drink-option.active{border-color:#76d9bd;background:rgba(118,217,189,.18);transform:translateY(-2px);box-shadow:0 0 0 2px rgba(118,217,189,.1)}
+.showcase-add{display:flex;align-items:center;gap:7px;border:0;border-radius:999px;background:#76d9bd;color:#10231d;min-height:39px;padding:0 14px;font-size:.76rem;font-weight:850;white-space:nowrap}
+.showcase-add:hover{filter:brightness(1.08);transform:translateY(-1px)}
+@keyframes showcase-rise{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.section{margin-top:62px;scroll-margin-top:95px}
+.section-head{margin-bottom:18px}
+h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.02em}
+h2{font-size:1.9rem;margin-bottom:5px}
+.subtle,.reason{color:#a9a294}
+.card,.admin-login{background:#171b19;border-color:#303a35;box-shadow:0 12px 38px rgba(0,0,0,.18);border-radius:20px}
+.controls{padding:20px}
+input,select,textarea{background:#0e1210;color:#f0eee7;border-color:#354039;border-radius:12px}
+input::placeholder,textarea::placeholder{color:#817d72}
+.chip.active,.mood-btn.active{background:#76d9bd;color:#10231d;border-color:#76d9bd}
+.menu-grid,.recommend-grid,.review-grid,.events-grid{gap:16px}
+.menu-visual{height:155px;background:radial-gradient(circle at 50% 36%,#668774,#24342d 70%);border:1px solid #3d5a4d;border-radius:17px}
+.menu-card{padding:18px;transition:transform .2s,border-color .2s}
+.menu-card:hover{transform:translateY(-4px);border-color:#548b76}
+.price{color:#91e0c6}
+.tag{background:#202a25;color:#d3e1d7;border:1px solid #34473d}
+.status-badge{background:#202a25;color:#cee1d5;border:1px solid #3b5145}
+.live-badge{background:#a7503e}
+.mood-btn{padding:10px 16px}
+.cart-fab{right:24px;bottom:22px;z-index:45;display:flex;align-items:center;gap:11px;background:rgba(24,39,33,.84);color:#eaf5ee;border:1px solid rgba(151,230,205,.52);border-radius:999px;padding:12px 19px;box-shadow:0 12px 36px rgba(0,0,0,.4),0 0 24px rgba(94,211,174,.08);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:transform .2s,box-shadow .2s}
+.cart-fab:before{content:"✳";font-size:1.08rem;color:#83e4c6}
+.cart-fab:hover{transform:translateY(-3px);box-shadow:0 16px 42px rgba(0,0,0,.5),0 0 25px rgba(94,211,174,.16)}
+.drawer{background:rgba(5,6,5,.72);backdrop-filter:blur(5px)}
+.drawer-panel{background:#121714;border-left:1px solid #34443b;padding:24px}
+.qty button,.actions button{background:#1b2420;color:#eeeFE8;border-color:#35443c}
+.totals{padding:14px;background:#1a211d;border:1px solid #35443b;border-radius:15px}
+.grand{color:#9ce8d1}
+.notice{background:#24261b;color:#e9ddb5}.error{background:#39221f;color:#efaa9c}.success{background:#1d2a23;color:#b9dbb9}
+.progress{background:#303b34}.progress>div,.bar{background:#76d9bd}
+.kan-col{background:#1a201c}.order-card,.metric{background:#171b19;border-color:#303a35}
+th,td{border-color:#303a35}
+.footer{border-color:#303a35;color:#929c94}
+dialog{background:#171b19;color:#f1eee5}
+@media(max-width:800px){main{padding-inline:16px}.hero{grid-template-columns:1fr;margin-top:20px;min-height:0}.hero-copy{padding:36px 28px 30px}.hero-photo{min-height:370px}.section{margin-top:48px}}
+@media(max-width:560px){.topbar{padding:12px 14px;align-items:flex-start;flex-direction:column}.nav{width:100%;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.nav button{padding:8px 13px;min-height:38px;font-size:.82rem}.hero-copy{padding:34px 23px}.hero h1{font-size:clamp(3rem,14vw,4.6rem)}.hero-photo{min-height:330px;padding:18px}.hero-showcase{padding:15px}.showcase-drink{grid-template-columns:52px 1fr auto;gap:10px;padding:18px 0 15px}.showcase-cup{width:52px;height:52px;font-size:1.65rem}.showcase-copy strong{font-size:1.04rem}.showcase-copy span{font-size:.69rem}.drink-option{width:35px;height:35px}.showcase-add{padding:0 11px;font-size:.7rem}.wait-banner{padding:11px 14px}.section-head{align-items:flex-start;flex-direction:column}h2{font-size:1.7rem}.cart-fab{right:13px;bottom:13px;padding:12px 16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -105,11 +193,23 @@ dialog{border:0;border-radius:18px;max-width:560px;width:calc(100% - 24px);paddi
   </div>
 
   <div class="hero">
-    <div>
-      <div class="status-badge">Fresh • Fast • Made with care</div>
-      <h1>Your cozy cup, without the long wait.</h1>
-      <p>Browse by craving, mood, diet or price. Pre-order for a pickup slot, track your order live, and tell us what you loved.</p>
-      <button class="primary" onclick="scrollToId('menu')">Order now</button>
+    <div class="hero-copy">
+      <div class="hero-eyebrow">A little warmth, every day</div>
+      <h1>Good coffee.<br><em>Unhurried moments.</em></h1>
+      <p>Your neighbourhood corner for carefully made coffee, something lovely to eat, and a slower kind of pause. Order ahead and we’ll have it waiting.</p>
+      <div class="hero-actions"><button class="primary" onclick="scrollToId('menu')">Explore the menu <span aria-hidden="true">↗</span></button><a class="hero-link" href="#events">See what’s brewing</a></div>
+    </div>
+    <div class="hero-photo" aria-label="Featured coffee and signature drink picker">
+      <div class="hero-showcase" aria-live="polite">
+        <div class="showcase-head"><span>Signature menu</span><span class="showcase-live">Made fresh</span></div>
+        <div class="showcase-drink">
+          <div class="showcase-cup" id="featuredDrinkEmoji" aria-hidden="true">🥤</div>
+          <div class="showcase-copy"><small>Picked for your pause</small><strong id="featuredDrinkName">Caramel Cold Coffee</strong><span id="featuredDrinkMeta">Cold drink · 5 min</span></div>
+          <div class="showcase-price" id="featuredDrinkPrice">₹190</div>
+        </div>
+        <div class="showcase-rule"></div>
+        <div class="showcase-foot"><div class="drink-options" id="featuredDrinkButtons" role="group" aria-label="Choose a featured drink"></div><button class="showcase-add" type="button" onclick="addFeaturedDrink()">Add to order <span aria-hidden="true">↗</span></button></div>
+      </div>
     </div>
   </div>
 
@@ -188,7 +288,7 @@ dialog{border:0;border-radius:18px;max-width:560px;width:calc(100% - 24px);paddi
 </section>
 </main>
 
-<button class="cart-fab" id="cartButton" onclick="toggleCart(true)" aria-label="Open shopping cart">Cart • <span id="cartCount">0</span></button>
+<button class="cart-fab" id="cartButton" onclick="toggleCart(true)" aria-label="Open your order">Your order <span aria-hidden="true">·</span> <span id="cartCount">0</span></button>
 <div class="drawer" id="cartDrawer" onclick="if(event.target===this)toggleCart(false)">
   <aside class="drawer-panel" aria-label="Shopping cart">
     <div class="drawer-head"><h2>Your order</h2><button class="icon-btn" onclick="toggleCart(false)" aria-label="Close cart">×</button></div>
@@ -274,6 +374,7 @@ const state = {
  costs:{ingredients:0,staff:0},
  nextOrder:1001,nextMenu:100,nextEvent:100,nextReview:100
 };
+let featuredDrinkId = 3;
 const filterNames=["Quick bites","Veg","Non-veg","Vegan","Gluten-free","Sweet","Savory","Hot drinks","Cold drinks","Snacks","Desserts"];
 const moodReasons={
  Tired:"A caffeine lift to get you moving.",
@@ -340,7 +441,21 @@ function renderMenu(){
  document.getElementById("menuCount").textContent=`${list.length} item${list.length!==1?"s":""} shown`;
  document.getElementById("menuGrid").innerHTML=list.map(menuCard).join("");
  document.getElementById("menuEmpty").classList.toggle("hidden",list.length>0);
+ renderFeaturedDrink();
 }
+function renderFeaturedDrink(){
+ const buttons=document.getElementById("featuredDrinkButtons");if(!buttons)return;
+ const drinks=state.menu.filter(i=>i.available&&["Hot drinks","Cold drinks"].includes(i.category)).slice(0,4);
+ if(!drinks.length){document.getElementById("featuredDrinkName").textContent="See today's menu";buttons.innerHTML="";return;}
+ const item=drinks.find(i=>i.id===featuredDrinkId)||drinks[0];featuredDrinkId=item.id;
+ document.getElementById("featuredDrinkName").textContent=item.name;
+ document.getElementById("featuredDrinkEmoji").textContent=item.emoji||"☕";
+ document.getElementById("featuredDrinkPrice").textContent=money(item.price);
+ document.getElementById("featuredDrinkMeta").textContent=`${item.category} · ${item.prep} min`;
+ buttons.innerHTML=drinks.map(i=>`<button type="button" class="drink-option ${i.id===featuredDrinkId?"active":""}" onclick="selectFeaturedDrink(${Number(i.id)})" aria-label="Choose ${esc(i.name)}" title="${esc(i.name)}" aria-pressed="${i.id===featuredDrinkId}">${esc(i.emoji||"☕")}</button>`).join("");
+}
+function selectFeaturedDrink(id){featuredDrinkId=Number(id);renderFeaturedDrink();}
+function addFeaturedDrink(){const item=itemById(featuredDrinkId);if(!item||!item.available)return;addToCart(item.id);toggleCart(true);}
 function initMoods(){
  const moods=["Tired","Happy","Stressed","Cold","Hungry","Celebrating","Focused"];
  document.getElementById("moodButtons").innerHTML=moods.map(m=>`<button class="mood-btn" onclick="chooseMood('${m}',this)">${m}</button>`).join("");
@@ -670,3 +785,5 @@ init();
 <script src="supabase-layer.js"></script>
 </body>
 </html>
+
+
