@@ -3,90 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ember & Bean Cafe</title>/* ===== LIQUID GLASS + WARM AURORA THEME ===== */
-:root{
-  --glass:rgba(255,253,248,.55);
-  --glass-strong:rgba(255,253,248,.75);
-  --glass-line:rgba(255,255,255,.7);
-  --shadow:0 12px 36px rgba(118,80,63,.16);
-  --radius:24px;
-}
-
-/* moving watery background */
-body{background:linear-gradient(160deg,#fff4e2,#ffe6d2 60%,#f7dcc4);min-height:100vh}
-body::before,body::after{
-  content:"";position:fixed;z-index:-1;border-radius:50%;
-  width:65vmax;height:65vmax;filter:blur(90px);opacity:.55;pointer-events:none;
-  animation:drift 20s ease-in-out infinite alternate;
-}
-body::before{background:radial-gradient(circle,#ffb27a,transparent 70%);top:-25vmax;left:-20vmax}
-body::after{background:radial-gradient(circle,#c98a5b,transparent 70%);bottom:-30vmax;right:-20vmax;animation-delay:-9s}
-@keyframes drift{to{transform:translate(9vmax,6vmax) scale(1.15)}}
-
-/* floating pill navbar */
-header{background:transparent;border:0;backdrop-filter:none;padding:12px 14px 0}
-.topbar{
-  max-width:960px;padding:8px 14px 8px 22px;border-radius:999px;
-  background:var(--glass);border:1px solid var(--glass-line);
-  backdrop-filter:blur(16px) saturate(160%);
-  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.8);
-}
-.nav button{background:transparent;border-color:transparent}
-.nav button:hover{background:var(--glass-strong);border-color:var(--glass-line)}
-
-/* glass cards */
-.card,.wait-banner,.metric,.kan-col{
-  background:var(--glass);border:1px solid var(--glass-line);
-  backdrop-filter:blur(12px) saturate(150%);
-  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.8);
-  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;
-}
-.wait-banner{background:rgba(75,46,36,.82);color:#fff;border-color:rgba(255,255,255,.15)}
-.menu-card:hover,.card.event:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(118,80,63,.24)}
-.order-card{background:var(--glass-strong)}
-
-/* glossy "water drop" emoji tile */
-.menu-visual{
-  position:relative;overflow:hidden;border-radius:20px;
-  background:radial-gradient(circle at 30% 25%,#fff6,transparent 45%),linear-gradient(135deg,#f6d2a8,#ef9f7a);
-  box-shadow:inset 0 -8px 18px rgba(215,111,75,.25);
-}
-.menu-visual::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.45) 50%,transparent 60%);
-  transform:translateX(-120%);transition:transform .8s;
-}
-.menu-card:hover .menu-visual::after{transform:translateX(120%)}
-
-/* buttons: pill, glow, press */
-.primary{
-  border-radius:999px;
-  background:linear-gradient(135deg,#e8845f,#d76f4b);
-  box-shadow:0 8px 20px rgba(215,111,75,.35),inset 0 1px 0 rgba(255,255,255,.4);
-  transition:transform .2s,box-shadow .2s;
-}
-.primary:hover{filter:none;transform:translateY(-2px);box-shadow:0 12px 26px rgba(215,111,75,.45)}
-.primary:active{transform:scale(.95)}
-.chip,.mood-btn,.ghost{background:var(--glass);backdrop-filter:blur(8px);transition:all .25s}
-.chip.active,.mood-btn.active{background:var(--brown);box-shadow:0 6px 16px rgba(75,46,36,.3)}
-
-/* hero */
-.hero h1{background:linear-gradient(120deg,#4b2e24,#d76f4b);-webkit-background-clip:text;background-clip:text;color:transparent}
-
-/* cart + drawer + dialog */
-.cart-fab{background:rgba(75,46,36,.88);backdrop-filter:blur(10px);box-shadow:0 14px 34px rgba(75,46,36,.4)}
-.drawer{backdrop-filter:blur(6px)}
-.drawer-panel{background:var(--glass-strong);backdrop-filter:blur(24px) saturate(160%);border-left:1px solid var(--glass-line);border-radius:28px 0 0 28px}
-dialog{background:var(--glass-strong);backdrop-filter:blur(24px);border:1px solid var(--glass-line);border-radius:28px}
-
-/* water-like progress bar */
-.progress{background:rgba(255,255,255,.5)}
-.progress>div{background:linear-gradient(90deg,#f2c078,#d76f4b);border-radius:999px}
-
-/* inputs */
-input,select,textarea{background:rgba(255,255,255,.7);border-color:rgba(207,189,173,.7);border-radius:14px}
-
-@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+<title>Ember & Bean Cafe</title>
 <style>
 :root{
   --cream:#fff8ec;--paper:#fffdf8;--brown:#4b2e24;--brown2:#76503f;
@@ -252,6 +169,47 @@ th,td{border-color:#303a35}
 dialog{background:#171b19;color:#f1eee5}
 @media(max-width:800px){main{padding-inline:16px}.hero{grid-template-columns:1fr;margin-top:20px;min-height:0}.hero-copy{padding:36px 28px 30px}.hero-photo{min-height:370px}.section{margin-top:48px}}
 @media(max-width:560px){.topbar{padding:12px 14px;align-items:flex-start;flex-direction:column}.nav{width:100%;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.nav button{padding:8px 13px;min-height:38px;font-size:.82rem}.hero-copy{padding:34px 23px}.hero h1{font-size:clamp(3rem,14vw,4.6rem)}.hero-photo{min-height:330px;padding:18px}.hero-showcase{padding:15px}.showcase-drink{grid-template-columns:52px 1fr auto;gap:10px;padding:18px 0 15px}.showcase-cup{width:52px;height:52px;font-size:1.65rem}.showcase-copy strong{font-size:1.04rem}.showcase-copy span{font-size:.69rem}.drink-option{width:35px;height:35px}.showcase-add{padding:0 11px;font-size:.7rem}.wait-banner{padding:11px 14px}.section-head{align-items:flex-start;flex-direction:column}h2{font-size:1.7rem}.cart-fab{right:13px;bottom:13px;padding:12px 16px}}
+/* Full-page storefront composition inspired by the shared references */
+#customerView{display:flex;flex-direction:column}
+#customerView>.hero{order:1}
+#customerView>#menu{order:2}
+#customerView>#mood{order:3}
+#customerView>#events{order:4}
+#customerView>#track{order:5}
+#customerView>section.section:not(#mood):not(#menu):not(#track):not(#events){order:6}
+#customerView>.footer{order:7}
+.hero{display:block;min-height:min(710px,calc(100svh - 116px));margin:20px 0 82px;border-radius:34px;border-color:#35413a;background:#121714}
+.hero-photo{position:absolute;inset:0;min-height:0;padding:0;background-image:url("https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=1800&q=90");background-position:center 48%}
+.hero-photo:before{z-index:0;background:linear-gradient(90deg,rgba(7,12,10,.95) 0%,rgba(7,12,10,.78) 35%,rgba(7,12,10,.23) 70%,rgba(7,12,10,.1) 100%),linear-gradient(0deg,rgba(5,9,7,.6),transparent 46%)}
+.hero-copy{position:absolute;left:clamp(28px,7vw,96px);top:53%;transform:translateY(-50%);width:min(48%,600px);padding:0}
+.hero h1{font-size:clamp(3.5rem,7.5vw,7rem);max-width:none;text-shadow:0 4px 38px rgba(0,0,0,.27)}
+.hero p{max-width:420px;font-size:1.02rem;color:#d1d6cd}
+.hero-photo:after{z-index:0;right:clamp(24px,4vw,52px);bottom:24px}
+.wait-banner{position:absolute;z-index:3;top:24px;left:clamp(28px,7vw,96px);width:max-content;min-height:60px;display:flex;align-items:center;gap:20px;padding:8px 17px;background:rgba(11,19,15,.63);border-color:rgba(221,255,239,.19);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:18px}
+.wait-banner .small{font-size:.73rem}
+.wait-banner #activeOrdersText{border-left:1px solid rgba(255,255,255,.17);padding-left:18px}
+.hero-showcase{position:absolute;z-index:2;right:clamp(22px,5vw,68px);bottom:62px;width:min(390px,calc(100% - 36px))}
+.section{margin-top:0;margin-bottom:82px;scroll-margin-top:95px}
+#menu.section{margin-top:0}
+.section-head{margin-bottom:24px}
+.section-head h2{font-size:clamp(2.1rem,3vw,3rem)}
+.controls{padding:22px 24px;background:rgba(23,31,26,.76);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.menu-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.menu-card{min-height:100%;padding:18px;background:linear-gradient(155deg,#1a211d,#131816);border-color:#2d3a33;border-radius:24px;box-shadow:0 16px 42px rgba(0,0,0,.17)}
+.menu-visual{height:205px;position:relative;overflow:hidden;display:grid;place-items:center;font-size:4.2rem;background:radial-gradient(ellipse at 50% 56%,rgba(127,201,169,.28),transparent 58%),linear-gradient(145deg,#26382f,#131a16);border:1px solid #344a3e;border-radius:19px}
+.menu-visual:after{content:"";position:absolute;inset:auto 13% 12px;height:18px;border-radius:50%;background:#080b09;filter:blur(13px);opacity:.65}
+.menu-top{align-items:center}
+.menu-card h3{font-size:1.22rem}
+.menu-card .primary{width:100%;margin-top:16px}
+.recommend-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.recommend-grid>.card{border-radius:22px;padding:20px;background:linear-gradient(150deg,#1c2520,#141a17)}
+.events-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.events-grid>.card,.review-grid>.card{padding:22px;border-radius:22px;background:linear-gradient(145deg,#1b221e,#141917)}
+.review-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#track>.card{padding:24px;background:linear-gradient(145deg,#1b2520,#141917);border-color:#35443b}
+.footer{padding-bottom:36px}
+@media(max-width:1000px){.hero{min-height:680px}.hero-copy{top:39%;width:min(70%,620px)}.hero-showcase{right:24px;bottom:28px}.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.recommend-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.events-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.hero{min-height:850px;margin:12px 0 60px}.hero-photo{background-position:61% center}.hero-photo:before{background:linear-gradient(180deg,rgba(7,12,10,.57),rgba(7,12,10,.25) 30%,rgba(7,12,10,.6) 55%,rgba(7,12,10,.92) 100%)}.wait-banner{top:18px;left:18px;right:18px;width:auto;justify-content:space-between;gap:10px;padding:8px 12px}.wait-banner #activeOrdersText{padding-left:10px}.hero-copy{left:24px;right:24px;top:38%;width:auto;transform:translateY(-50%)}.hero h1{font-size:clamp(3.4rem,15vw,5.4rem)}.hero p{font-size:.94rem;line-height:1.65}.hero-showcase{left:14px;right:14px;bottom:32px;width:auto}.section{margin-bottom:58px}.menu-grid{grid-template-columns:1fr}.menu-visual{height:220px}.recommend-grid,.events-grid,.review-grid{grid-template-columns:1fr}.controls{padding:17px}.search-row{grid-template-columns:1fr}.section-head h2{font-size:2.2rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -270,17 +228,16 @@ dialog{background:#171b19;color:#f1eee5}
 
 <main>
 <section id="customerView">
-  <div class="wait-banner" aria-live="polite">
-    <div><div class="small">Current wait time</div><strong id="waitTime">0 min</strong></div>
-    <div class="small" id="activeOrdersText">No active orders</div>
-  </div>
-
   <div class="hero">
+    <div class="wait-banner" aria-live="polite">
+      <div><div class="small">Current wait</div><strong id="waitTime">0 min</strong></div>
+      <div class="small" id="activeOrdersText">No active orders</div>
+    </div>
     <div class="hero-copy">
-      <div class="hero-eyebrow">A little warmth, every day</div>
-      <h1>Good coffee.<br><em>Unhurried moments.</em></h1>
-      <p>Your neighbourhood corner for carefully made coffee, something lovely to eat, and a slower kind of pause. Order ahead and we’ll have it waiting.</p>
-      <div class="hero-actions"><button class="primary" onclick="scrollToId('menu')">Explore the menu <span aria-hidden="true">↗</span></button><a class="hero-link" href="#events">See what’s brewing</a></div>
+      <div class="hero-eyebrow">Small batch · Big comfort</div>
+      <h1>A better kind<br>of <em>coffee break.</em></h1>
+      <p>Slow-crafted coffee, thoughtful little bites, and a place to land for a while. Find your favourite and we’ll make it fresh.</p>
+      <div class="hero-actions"><button class="primary" onclick="scrollToId('menu')">Find your drink <span aria-hidden="true">↗</span></button><a class="hero-link" href="#events">The café story <span aria-hidden="true">↓</span></a></div>
     </div>
     <div class="hero-photo" aria-label="Featured coffee and signature drink picker">
       <div class="hero-showcase" aria-live="polite">
